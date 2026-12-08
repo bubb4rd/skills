@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/bubb4rd/skills">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/icon-light.png">
-      <img src="docs/assets/icon-dark.png" alt="skills" width="120" height="120">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/icon-light.png">
+      <img src="assets/icon-dark.png" alt="skills" width="120" height="120">
     </picture>
   </a>
 </p>
@@ -10,11 +10,10 @@
 <h1 align="center">skills</h1>
 
 <p align="center">
-  <a href="https://github.com/bubb4rd/skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bubb4rd/skills/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://agentskills.io"><img alt="Agent Skills spec" src="docs/assets/badges/agent-skills.svg"></a>
-  <a href="#install"><img alt="Install with npx skills" src="docs/assets/badges/skills-cli.svg"></a>
-  <a href="#claude-code"><img alt="Claude Code plugin" src="docs/assets/badges/claude-code.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="docs/assets/badges/license.svg"></a>
+  <a href="https://agentskills.io"><img alt="Agent Skills spec" src="assets/badges/agent-skills.svg"></a>
+  <a href="#install"><img alt="Install with npx skills" src="assets/badges/skills-cli.svg"></a>
+  <a href="#claude-code"><img alt="Claude Code plugin" src="assets/badges/claude-code.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="assets/badges/license.svg"></a>
 </p>
 
 <p align="center">Agent skills for coding workflows. Built on the open Agent Skills format for Claude Code, Codex, Cursor, Gemini CLI, Antigravity, and OpenCode.</p>
@@ -24,11 +23,10 @@
   <a href="#skills">Skills</a> ·
   <a href="#terse-git-writing">terse-git-writing</a> ·
   <a href="#claude-code">Claude Code</a> ·
-  <a href="#structure">Structure</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
-<p align="center"><img src="docs/assets/hero.png" alt="Side-by-side comparison of default agent git writing against terse-git-writing. Left, default output: a 53-word commit message with a 65-character subject and dense paragraph restating the diff, and a 60-word PR description with Summary, Changes file list, and Testing sections, marked with redline cuts. Right, with terse-git-writing: a 21-word commit with a 53-character subject and 2-line Cause/Fix body, and a 31-word PR description using What, Why, and Test fields with no file list."></p>
+<p align="center"><img src="assets/hero.png" alt="Side-by-side comparison of default agent git writing against terse-git-writing. Left, default output: a 53-word commit message with a 65-character subject and dense paragraph restating the diff, and a 60-word PR description with Summary, Changes file list, and Testing sections, marked with redline cuts. Right, with terse-git-writing: a 21-word commit with a 53-character subject and 2-line Cause/Fix body, and a 31-word PR description using What, Why, and Test fields with no file list."></p>
 
 Focused, reusable `SKILL.md` instruction sets for everyday engineering work. Each skill targets one recurring habit where coding agents drift toward verbose or generic output, gives concrete rules and budgets, and stays short enough to load without eating context.
 
@@ -71,11 +69,9 @@ For repo-scoped installation, place the skill under `.agents/skills/` or `.claud
 
 ## Skills
 
-<!-- skills:table -->
 | Skill | What it does | Install |
 |---|---|---|
 | [`terse-git-writing`](skills/terse-git-writing/SKILL.md) | Write commit messages, PR titles, PR descriptions, and review comments that are short, scannable, and skimmable in seconds. Use whenever writing or editing any git or GitHub text (commit, PR, issue, release note, review reply). Cuts the diff-restating prose; keeps the why. | `npx skills add bubb4rd/skills --skill terse-git-writing` |
-<!-- /skills:table -->
 
 ## terse-git-writing
 
@@ -113,32 +109,6 @@ To install only `terse-git-writing`:
 /plugin install terse-git-writing@bubb4rd-skills
 ```
 
-## Structure
-
-```
-.claude-plugin/
-  marketplace.json             Claude Code marketplace (bundle + per-skill plugins)
-  plugin.json                  Plugin metadata
-skills/
-  terse-git-writing/
-    SKILL.md                   Skill instructions + YAML frontmatter
-docs/
-  shots/                       HTML sources for the icon and hero image
-  assets/                      Rendered PNGs and flat SVG badges
-scripts/
-  validate.mjs                 Checks frontmatter, manifests, and README table sync
-  shots.mjs                    Renders docs/shots/*.html via headless Chrome
-```
-
-Run checks locally (Node 20+, zero dependencies):
-
-```sh
-npm run validate               # verify SKILL.md frontmatter and plugin manifests
-npm run readme:check           # verify the Skills table matches skills/*/SKILL.md
-npm run readme:sync            # regenerate the Skills table after adding a skill
-npm run shots                  # re-render docs/assets/*.png (needs Chrome)
-```
-
 ## FAQ
 
 <details>
@@ -161,10 +131,6 @@ If you installed via the Skills CLI, run `npx skills check` to see what changed 
 No. `Co-Authored-By`, commit sign-offs, session links, and required PR footers are explicitly kept as specified by your harness or repo, and they don't count toward the word or line limits.
 
 </details>
-
-## Contributing
-
-New improvements, tighter rules, or bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
