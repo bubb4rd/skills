@@ -1,0 +1,18 @@
+{
+  "name": "bubb4rd-skills",
+  "version": "0.1.0",
+  "description": "Agent skills for coding workflows.",
+  "author": {
+    "name": "bubb4rd"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "git",
+    "writing"
+  ],
+  "homepage": "https://github.com/bubb4rd/skills",
+  "repository": "https://github.com/bubb4rd/skills"
+}

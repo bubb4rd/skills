@@ -1,0 +1,18 @@
+{
+  "name": "@bubb4rd/skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent skills for coding workflows.",
+  "license": "MIT",
+  "repository": "https://github.com/bubb4rd/skills",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "readme:check": "node scripts/validate.mjs --check-readme",
+    "readme:sync": "node scripts/validate.mjs --write-readme",
+    "shots": "node scripts/shots.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<!--
+  Source for docs/assets/hero.png. Render: node scripts/shots.mjs hero
+  Shows default verbose agent git writing beside terse-git-writing output.
+  Every word and character count matches the rendered text.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="shot" content="1200x776@2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=block">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+
+  .sheet {
+    position: relative;
+    width: 1200px;
+    height: 776px;
+    background: #f4f4f4;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #0a0a0a;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .top-bar {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font: 500 13px/1 "Source Code Pro", Menlo, monospace;
+    color: #6e6e6e;
+  }
+  .top-bar b { font-weight: 600; color: #0a0a0a; }
+  .top-bar .stat { color: #c8321e; }
+
+  .col-label {
+    position: absolute;
+    top: 74px;
+    font: 500 13px/1 "Source Code Pro", Menlo, monospace;
+    color: #6e6e6e;
+  }
+  .col-label b { font-weight: 600; color: #0a0a0a; }
+  .col-label i { font-style: normal; color: #166534; margin-left: 10px; }
+  .col-label.left { left: 48px; }
+  .col-label.right { left: 536px; }
+
+  /* Cards */
+  .card {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #d8d8d5;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #fafaf9;
+    border-bottom: 1px solid #ecece9;
+    font: 500 11.5px/1 "Source Code Pro", Menlo, monospace;
+    color: #6e6e6e;
+  }
+  .card-head .kind {
+    color: #0a0a0a;
+    font-weight: 600;
+  }
+  .card-head .bad { color: #c8321e; }
+  .card-head .good { color: #166534; }
+
+  /* Left column (verbose default) */
+  .left-card {
+    left: 48px;
+    width: 444px;
+    border-color: #dcdcd8;
+  }
+  .left-commit { top: 100px; height: 210px; }
+  .left-pr { top: 368px; height: 320px; }
+
+  .left-body {
+    padding: 14px 16px;
+    font-size: 12.25px;
+    line-height: 1.5;
+    color: #4a4a47;
+  }
+  .left-body .subj {
+    font-family: "Source Code Pro", Menlo, monospace;
+    font-size: 11.75px;
+    font-weight: 600;
+    color: #1f1f1d;
+    margin-bottom: 8px;
+  }
+  .left-body p {
+    margin: 0 0 8px 0;
+  }
+  .left-body p:last-child {
+    margin-bottom: 0;
+  }
+  .left-body h4 {
+    margin: 10px 0 4px 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #2b2b28;
+  }
+  .left-body h4:first-child { margin-top: 0; }
+  .left-body ul {
+    margin: 0 0 6px 0;
+    padding-left: 16px;
+  }
+  .left-body li {
+    margin: 2px 0;
+  }
+  .left-body code {
+    font-family: "Source Code Pro", Menlo, monospace;
+    font-size: 10.75px;
+    background: #f3f3f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* Redline editorial marks inside default cards */
+  .cut {
+    text-decoration: line-through;
+    text-decoration-color: #c8321e;
+    text-decoration-thickness: 1.5px;
+    color: #8f8f8a;
+  }
+  .cut-block {
+    position: relative;
+    color: #8f8f8a;
+  }
+
+  .note {
+    position: absolute;
+    left: 48px;
+    font: 500 11.5px/17px "Source Code Pro", Menlo, monospace;
+    color: #c8321e;
+  }
+  .note span {
+    display: inline-block;
+    width: 64px;
+    color: #6e6e6e;
+  }
+  .note-commit { top: 320px; }
+  .note-pr { top: 698px; }
+
+  /* Right column (with terse-git-writing) */
+  .right-card {
+    left: 536px;
+    width: 616px;
+    border-color: #cfcfcb;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .right-commit { top: 100px; height: 210px; }
+  .right-pr { top: 368px; height: 320px; }
+
+  .right-body {
+    padding: 22px 24px;
+  }
+  .commit-subj {
+    font-family: "Source Code Pro", Menlo, monospace;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #0a0a0a;
+    margin: 0 0 14px 0;
+  }
+  .commit-msg {
+    font-family: "Source Code Pro", Menlo, monospace;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #2c2c29;
+    margin: 0;
+  }
+  .commit-msg .kw {
+    color: #0a0a0a;
+    font-weight: 600;
+  }
+
+  .pr-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ecece9;
+  }
+  .pr-num {
+    font-family: "Source Code Pro", Menlo, monospace;
+    font-size: 14px;
+    color: #6e6e6e;
+  }
+  .pr-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #0a0a0a;
+    letter-spacing: -0.01em;
+  }
+  .pr-fields {
+    display: grid;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #242422;
+  }
+  .pr-field b {
+    font-weight: 600;
+    color: #0a0a0a;
+    margin-right: 4px;
+  }
+  .pr-field code {
+    font-family: "Source Code Pro", Menlo, monospace;
+    font-size: 12.5px;
+    background: #f3f3f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0a0a0a;
+  }
+
+  .right-meta {
+    position: absolute;
+    left: 536px;
+    font: 500 11.5px/17px "Source Code Pro", Menlo, monospace;
+    color: #52524e;
+  }
+  .right-meta b {
+    font-weight: 600;
+    color: #166534;
+  }
+  .right-meta-commit { top: 320px; }
+  .right-meta-pr { top: 698px; }
+
+  svg.marks {
+    position: absolute;
+    inset: 0;
+    width: 1200px;
+    height: 776px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <div class="top-bar">
+    <div><b>skill</b> &nbsp;terse-git-writing</div>
+    <div class="stat">same diff &middot; 60% fewer commit words &middot; 48% fewer PR words</div>
+  </div>
+
+  <div class="col-label left"><b>Default output</b></div>
+  <div class="col-label right"><b>With terse-git-writing</b><i>5-second skim</i></div>
+
+  <!-- Left: verbose commit (53 words, 65-char subject) -->
+  <div class="card left-card left-commit" id="bad-commit">
+    <div class="card-head">
+      <span class="kind">Commit message</span>
+      <span class="bad">53 words &middot; 65-char subject</span>
+    </div>
+    <div class="left-body">
+      <div class="subj">businesses: <span class="cut">stop pull-to-refresh from showing a "cancelled" error</span></div>
+      <p>SwiftUI cancels the <code>.refreshable</code> task when the view updates mid-refresh, <span class="cut">which cancelled the URLSession request and surfaced URLError.cancelled as an error banner. Run the refresh load in its own Task so it completes, and treat cancellation in load() as a no-op rather than an error.</span></p>
+    </div>
+  </div>
+  <div class="note note-commit">
+    <div><span>budget</span>53 words, 1 dense paragraph &middot; restates diff</div>
+  </div>
+
+  <!-- Left: verbose PR (60 words, 3 sections) -->
+  <div class="card left-card left-pr" id="bad-pr">
+    <div class="card-head">
+      <span class="kind">PR description</span>
+      <span class="bad">60 words &middot; 3 sections</span>
+    </div>
+    <div class="left-body">
+      <h4>Summary</h4>
+      <p><span class="cut">This PR updates the businesses screen pull-to-refresh behavior in order to prevent an unwanted error banner when SwiftUI updates the view.</span></p>
+      <div class="cut-block" id="file-list">
+        <h4>Changes</h4>
+        <ul>
+          <li>Updated <code>BusinessListView.swift</code> to run load in a detached <code>Task</code></li>
+          <li>Modified <code>BusinessStore.swift</code> to ignore <code>URLError.cancelled</code></li>
+          <li>Added unit test in <code>BusinessStoreTests.swift</code> for cancellation</li>
+        </ul>
+      </div>
+      <h4>Testing</h4>
+      <p><span class="cut">Verified manually in the simulator that pulling to refresh now works cleanly.</span></p>
+    </div>
+  </div>
+  <div class="note note-pr">
+    <div><span>diff</span>lists files and methods GitHub already shows</div>
+  </div>
+
+  <!-- Right: terse commit (21 words, 53-char subject) -->
+  <div class="card right-card right-commit">
+    <div class="card-head">
+      <span class="kind">Commit message</span>
+      <span class="good">21 words &middot; 53-char subject</span>
+    </div>
+    <div class="right-body">
+      <div class="commit-subj">businesses: ignore cancelled error on pull-to-refresh</div>
+      <p class="commit-msg">
+        <span class="kw">Cause:</span> view update mid-refresh cancels the request.<br>
+        Own Task + treat cancellation as no-op.
+      </p>
+    </div>
+  </div>
+  <div class="right-meta right-meta-commit">
+    <b>pass</b> &nbsp;subject &le; 60 chars &middot; 2-line body &middot; why only
+  </div>
+
+  <!-- Right: terse PR (31 words, under 50-word cap) -->
+  <div class="card right-card right-pr">
+    <div class="card-head">
+      <span class="kind">PR description</span>
+      <span class="good">31 words &middot; under 50-word cap</span>
+    </div>
+    <div class="right-body">
+      <div class="pr-title-row">
+        <span class="pr-num">#418</span>
+        <span class="pr-title">businesses: ignore cancelled error on pull-to-refresh</span>
+      </div>
+      <div class="pr-fields">
+        <div class="pr-field"><b>What:</b> Pull-to-refresh no longer surfaces a cancelled error banner.</div>
+        <div class="pr-field"><b>Why:</b> View update mid-refresh cancels SwiftUI's <code>.refreshable</code> task.</div>
+        <div class="pr-field"><b>Test:</b> Pull to refresh while a background filter update fires; no error banner.</div>
+      </div>
+    </div>
+  </div>
+  <div class="right-meta right-meta-pr">
+    <b>pass</b> &nbsp;What / Why / Test &middot; no filler &middot; no file list
+  </div>
+
+  <svg class="marks" id="marks" viewBox="0 0 1200 776"></svg>
+</div>
+
+<script>
+  const sheet = document.getElementById("sheet").getBoundingClientRect();
+  const block = document.getElementById("file-list").getBoundingClientRect();
+  const svg = document.getElementById("marks");
+
+  const x1 = block.left - sheet.left - 4;
+  const y1 = block.bottom - sheet.top - 2;
+  const x2 = block.right - sheet.left + 4;
+  const y2 = block.top - sheet.top + 8;
+
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2 - 4;
+  line.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+  line.setAttribute("fill", "none");
+  line.setAttribute("stroke", "#c8321e");
+  line.setAttribute("stroke-width", "2.6");
+  line.setAttribute("stroke-linecap", "round");
+  line.setAttribute("opacity", "0.88");
+  svg.appendChild(line);
+</script>
+</body>
+</html>

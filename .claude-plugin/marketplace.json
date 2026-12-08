@@ -1,0 +1,23 @@
+{
+  "name": "bubb4rd-skills",
+  "owner": {
+    "name": "bubb4rd"
+  },
+  "description": "Agent skills for coding workflows. Install with npx skills or as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "All published skills in bubb4rd/skills."
+    },
+    {
+      "name": "terse-git-writing",
+      "source": "./",
+      "strict": false,
+      "description": "Short, scannable commit messages, PR titles, PR descriptions, and review comments. Cuts diff-restating prose; keeps the why.",
+      "skills": [
+        "./skills/terse-git-writing"
+      ]
+    }
+  ]
+}
